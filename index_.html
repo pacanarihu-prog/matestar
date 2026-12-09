@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECOATE — Tecnología inteligente para un distrito limpio y sostenible</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green-900: #113b27;
+      --green-800: #165436;
+      --green-700: #1e7349;
+      --green-600: #258d5a;
+      --green-500: #2ea86c;
+      --green-100: #e7f6ee;
+      --green-50: #f4fbf7;
+      --accent-amber: #f59e0b;
+      --accent-red: #ef4444;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --white: #ffffff;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 12px 28px rgba(17, 59, 39, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(160deg, #e8f5ee 0%, #f7fbf9 52%, #e6f2fa 100%);
+      color: var(--slate-900);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--slate-200);
+      padding: 12px 20px;
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--green-700), var(--green-500));
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      box-shadow: 0 6px 14px rgba(30, 115, 73, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--green-900);
+      letter-spacing: -0.3px;
+    }
+
+    .brand-slogan {
+      font-size: 0.78rem;
+      color: var(--green-700);
+      font-weight: 600;
+    }
+
+    .user-pill-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .pill-points {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .pill-zone {
+      background: var(--green-100);
+      color: var(--green-800);
+      border: 1px solid #bde5cf;
+    }
+
+    .btn {
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 11px 18px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--green-700), var(--green-500));
+      color: var(--white);
+      box-shadow: 0 6px 16px rgba(30, 115, 73, 0.24);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--green-800), var(--green-600));
+    }
+
+    .btn-secondary {
+      background: var(--slate-100);
+      color: var(--slate-700);
+      border: 1px solid var(--slate-200);
+    }
+
+    .btn-secondary:hover {
+      background: var(--slate-200);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      border-radius: 8px;
+    }
+
+    .btn-warn {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+
+    .auth-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+      margin-top: 10px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, var(--green-900) 0%, var(--green-700) 100%);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero-card h1 {
+      font-size: 1.85rem;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .hero-card p {
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    .hero-eco-art {
+      width: 100%;
+      max-height: 250px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      border: 3px solid rgba(255, 255, 255, 0.35);
+      margin-bottom: 16px;
+      background: var(--green-800);
+    }
+
+    .hero-highlights {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .hero-chip {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card h2 {
+      font-size: 1.35rem;
+      color: var(--green-900);
+      margin-bottom: 6px;
+    }
+
+    .card-sub {
+      color: var(--slate-500);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--slate-700);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--slate-900);
+      background: var(--white);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--green-600);
+      box-shadow: 0 0 0 3px rgba(46, 168, 108, 0.15);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 78px;
+    }
+
+    .welcome-banner {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .welcome-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .welcome-avatar {
+      width: 76px;
+      height: 56px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 2px solid var(--green-500);
+      flex-shrink: 0;
+    }
+
+    .welcome-banner h1 {
+      font-size: 1.4rem;
+      color: var(--green-900);
+    }
+
+    .welcome-banner p {
+      color: var(--slate-500);
+      font-size: 0.9rem;
+    }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .nav-tab {
+      background: var(--white);
+      border: 2px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 14px 12px;
+      cursor: pointer;
+      text-align: center;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--slate-700);
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-tab span.icon {
+      font-size: 1.45rem;
+    }
+
+    .nav-tab:hover {
+      border-color: var(--green-500);
+      background: var(--green-50);
+    }
+
+    .nav-tab.active {
+      background: linear-gradient(135deg, var(--green-700), var(--green-500));
+      color: var(--white);
+      border-color: var(--green-700);
+      box-shadow: 0 8px 18px rgba(30, 115, 73, 0.22);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .photo-box {
+      border: 2px dashed var(--green-500);
+      background: var(--green-50);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .photo-preview {
+      width: 100%;
+      max-height: 210px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      margin-top: 12px;
+      border: 1px solid var(--slate-200);
+    }
+
+    .gps-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      color: #1e3a8a;
+      margin-bottom: 14px;
+    }
+
+    .report-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .report-item {
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      background: #fafcfb;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .report-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .status-badge {
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .st-pendiente {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .st-proceso {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .st-solucionado {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .report-thumb {
+      width: 72px;
+      height: 54px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--slate-200);
+    }
+
+    .map-canvas {
+      position: relative;
+      height: 360px;
+      border-radius: var(--radius-md);
+      background:
+        linear-gradient(90deg, rgba(255,255,255,0.65) 2px, transparent 2px),
+        linear-gradient(rgba(255,255,255,0.65) 2px, transparent 2px),
+        radial-gradient(circle at 25% 30%, #c8ead8 0%, transparent 40%),
+        radial-gradient(circle at 75% 65%, #d6eaf8 0%, transparent 45%),
+        #e6f2ec;
+      background-size: 48px 48px, 48px 48px, 100% 100%, 100% 100%, 100% 100%;
+      border: 2px solid #b8dec9;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .map-road-h {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 52%;
+      height: 14px;
+      background: #ffffff;
+      border-top: 2px solid #cbd5e1;
+      border-bottom: 2px solid #cbd5e1;
+    }
+
+    .map-road-v {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 48%;
+      width: 12px;
+      background: #ffffff;
+      border-left: 2px solid #cbd5e1;
+      border-right: 2px solid #cbd5e1;
+    }
+
+    .map-label {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--green-900);
+      pointer-events: none;
+    }
+
+    .map-pin {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.18s ease;
+    }
+
+    .map-pin:hover {
+      transform: translate(-50%, -108%) scale(1.08);
+    }
+
+    .pin-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      border: 3px solid var(--white);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .pin-pendiente { background: var(--accent-red); }
+    .pin-proceso { background: var(--accent-amber); }
+    .pin-solucionado { background: var(--green-600); }
+
+    .pin-tag {
+      margin-top: 6px;
+      background: var(--slate-900);
+      color: var(--white);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .schedule-grid,
+    .bins-grid,
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .info-tile {
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      background: var(--white);
+    }
+
+    .meter-track {
+      height: 12px;
+      background: var(--slate-100);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0;
+      border: 1px solid var(--slate-200);
+    }
+
+    .meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .chat-box {
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      background: var(--slate-100);
+      padding: 14px;
+      height: 260px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .msg {
+      max-width: 82%;
+      padding: 10px 13px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+    }
+
+    .msg-bot {
+      background: var(--white);
+      color: var(--slate-900);
+      align-self: flex-start;
+      border: 1px solid var(--slate-200);
+    }
+
+    .msg-user {
+      background: var(--green-700);
+      color: var(--white);
+      align-self: flex-end;
+    }
+
+    .quick-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .chip-btn {
+      background: var(--green-100);
+      color: var(--green-900);
+      border: 1px solid #b8dec9;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 60;
+      background: var(--green-900);
+      color: var(--white);
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+    }
+
+    @media (max-width: 820px) {
+      .auth-grid,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="goHome()">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="M8 14l4-4 4 4"></path>
+            <path d="M12 10v6"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">ECOATE</div>
+          <div class="brand-slogan">Una comunidad limpia, un futuro mejor</div>
+        </div>
+      </div>
+
+      <div class="user-pill-bar" id="topbar-session">
+        <span class="pill pill-zone" id="header-zone">📍 Ate, Lima</span>
+        <span class="pill pill-points">⭐ <span id="header-points">0</span> pts</span>
+        <button type="button" class="btn btn-secondary btn-sm hidden" id="logout-btn" onclick="logoutUser()">Cambiar usuario</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- PANTALLA 1: REGISTRO E INGRESO -->
+    <section id="auth-screen" class="auth-grid">
+      <div class="hero-card">
+        <span class="hero-tag">Distrito de Ate • Gestión Inteligente de Residuos</span>
+        <h1>Conectamos a los vecinos de Ate con una limpieza pública más rápida y sostenible</h1>
+        <p>
+          Reporta puntos de basura con foto y GPS, consulta el paso de los camiones recolectores, revisa contenedores inteligentes, aprende a reciclar y gana puntos ecológicos.
+        </p>
+        <img
+          src="watermarked_img_17546404454421179842.jpg"
+          alt="Ilustración ecológica amigable y colorida para ECOATE en Ate"
+          class="hero-eco-art"
+        />
+        <div class="hero-highlights">
+          <div class="hero-chip">📸 Reporte con Foto + GPS</div>
+          <div class="hero-chip">🗺️ Mapa de Puntos Críticos</div>
+          <div class="hero-chip">🚛 Horarios por Zona de Ate</div>
+          <div class="hero-chip">♻️ Puntos Ecológicos y Chatbot</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Registro del Vecino</h2>
+        <p class="card-sub">Ingresa tus datos básicos para comenzar a usar ECOATE en tu celular o computadora.</p>
+
+        <form id="register-form" onsubmit="handleRegister(event)">
+          <div class="form-group">
+            <label for="reg-name">Nombre completo</label>
+            <input type="text" id="reg-name" placeholder="Ej. Patricia Cañari" required />
+          </div>
+
+          <div class="form-group">
+            <label for="reg-zone">Zona / Sector en Ate</label>
+            <select id="reg-zone" required>
+              <option value="Vitarte">Vitarte</option>
+              <option value="Salamanca">Salamanca</option>
+              <option value="Santa Clara">Santa Clara</option>
+              <option value="Huaycán">Huaycán</option>
+              <option value="Ate Centro">Ate Centro</option>
+              <option value="Mayorazgo">Mayorazgo</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-phone">Celular o contacto (opcional)</label>
+            <input type="tel" id="reg-phone" placeholder="Ej. 987 654 321" />
+          </div>
+
+          <div class="form-group">
+            <label style="display:flex; align-items:center; gap:8px; font-weight:600; cursor:pointer;">
+              <input type="checkbox" id="reg-notif" checked style="width:auto;" />
+              Deseo recibir notificaciones sobre recolección y alertas en mi zona
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;">
+            Ingresar a ECOATE
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- PANTALLA 2: APLICACIÓN PRINCIPAL -->
+    <section id="app-screen" class="hidden">
+      <div class="welcome-banner">
+        <div class="welcome-left">
+          <img
+            src="watermarked_img_17546404454421179842.jpg"
+            alt="Ilustración ecológica ECOATE"
+            class="welcome-avatar"
+          />
+          <div>
+            <h1 id="welcome-title">¡Hola, Vecino(a)!</h1>
+            <p id="welcome-sub">Zona activa: Vitarte • Notificaciones activadas</p>
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="switchTab('report')">+ Reportar basura</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="switchTab('admin')">Panel de administración</button>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Funcionalidades de ECOATE">
+        <button type="button" class="nav-tab active" data-tab="report" onclick="switchTab('report')">
+          <span class="icon">📸</span>
+          <span>Reportar basura</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="map" onclick="switchTab('map')">
+          <span class="icon">🗺️</span>
+          <span>Mapa de contaminación</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="schedule" onclick="switchTab('schedule')">
+          <span class="icon">🚛</span>
+          <span>Horarios de recolección</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="bins" onclick="switchTab('bins')">
+          <span class="icon">🗑️</span>
+          <span>Contenedores inteligentes</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="edu" onclick="switchTab('edu')">
+          <span class="icon">♻️</span>
+          <span>Educación ambiental</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="admin" onclick="switchTab('admin')">
+          <span class="icon">🛠️</span>
+          <span>Gestión y Puntos</span>
+        </button>
+      </nav>
+
+      <!-- MÓDULO 1: REPORTAR BASURA -->
+      <section id="tab-report" class="two-col">
+        <div class="card">
+          <h2>Reportar basura acumulada</h2>
+          <p class="card-sub">Toma una foto, activa el GPS y envía el reporte automáticamente (+25 pts ecológicos).</p>
+
+          <form id="report-form" onsubmit="submitReport(event)">
+            <div class="photo-box">
+              <label for="photo-input" style="cursor:pointer; color:var(--green-800);">
+                📷 Seleccionar o tomar fotografía del lugar
+              </label>
+              <input type="file" id="photo-input" accept="image/*" capture="environment" onchange="handlePhotoChange(event)" style="margin-top:8px;" />
+              <div style="margin-top:8px;">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="useSamplePhoto()">
+                  Usar foto de ejemplo (calle / parque)
+                </button>
+              </div>
+              <img id="photo-preview" class="photo-preview hidden" alt="Vista previa del reporte" />
+            </div>
+
+            <div class="gps-box">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <strong>📍 Geolocalización GPS</strong>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="detectGPS()">Activar GPS</button>
+              </div>
+              <p id="gps-status" style="margin-top:6px; font-size:0.84rem;">
+                Ubicación lista para detectar o seleccionar punto en Ate.
+              </p>
+              <div class="form-group" style="margin-top:8px; margin-bottom:0;">
+                <label for="report-location">Dirección / Referencia en Ate</label>
+                <input type="text" id="report-location" placeholder="Ej. Av. Los Ángeles / Parque Vitarte" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="report-sector">Sector de Ate</label>
+              <select id="report-sector">
+                <option value="Vitarte">Vitarte</option>
+                <option value="Salamanca">Salamanca</option>
+                <option value="Santa Clara">Santa Clara</option>
+                <option value="Huaycán">Huaycán</option>
+                <option value="Ate Centro">Ate Centro</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="report-type">Tipo de residuo predominante</label>
+              <select id="report-type">
+                <option value="Residuos mezclados / bolsa">Residuos mezclados / bolsa</option>
+                <option value="Plástico y envases">Plástico y envases</option>
+                <option value="Residuos orgánicos de mercado">Residuos orgánicos de mercado</option>
+                <option value="Papel, cartón o vidrio">Papel, cartón o vidrio</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="report-desc">Descripción breve</label>
+              <textarea id="report-desc" placeholder="Indica si está cerca de un parque, mercado, paradero o vía pública..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;">
+              Enviar reporte a administración
+            </button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Reportes registrados</h2>
+          <p class="card-sub">Seguimiento en tiempo real de los reportes enviados por los vecinos.</p>
+          <div id="my-reports-list" class="report-list"></div>
+        </div>
+      </section>
+
+      <!-- MÓDULO 2: MAPA DE CONTAMINACIÓN -->
+      <section id="tab-map" class="card hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:12px;">
+          <div>
+            <h2>Mapa interactivo de contaminación en Ate</h2>
+            <p class="card-sub" style="margin-bottom:0;">Haz clic en un marcador para ver detalles del punto crítico y su estado.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <select id="map-filter" onchange="renderMap()" style="width:auto;">
+              <option value="Todos">Todos los estados</option>
+              <option value="Pendiente">Pendiente</option>
+              <option value="En proceso">En proceso</option>
+              <option value="Solucionado">Solucionado</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="map-canvas" id="map-canvas">
+          <div class="map-road-h"></div>
+          <div class="map-road-v"></div>
+          <span class="map-label" style="top:12px; left:12px;">Zona Salamanca / Mayorazgo</span>
+          <span class="map-label" style="top:12px; right:12px;">Zona Santa Clara</span>
+          <span class="map-label" style="bottom:12px; left:12px;">Zona Vitarte / Ate Centro</span>
+          <span class="map-label" style="bottom:12px; right:12px;">Zona Huaycán</span>
+        </div>
+
+        <div class="info-tile" id="map-detail-card">
+          <strong>Selecciona un punto en el mapa</strong>
+          <p style="font-size:0.88rem; color:var(--slate-500); margin-top:4px;">
+            Aquí verás el sector, tipo de residuo, coordenadas y estado actual de atención.
+          </p>
+        </div>
+      </section>
+
+      <!-- MÓDULO 3: HORARIOS DE RECOLECCIÓN -->
+      <section id="tab-schedule" class="card hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px;">
+          <div>
+            <h2>Horarios de recolección y notificaciones</h2>
+            <p class="card-sub" style="margin-bottom:0;">Consulta cuándo pasa el camión recolector por cada zona de Ate.</p>
+          </div>
+          <input type="text" id="schedule-search" oninput="renderSchedule()" placeholder="Buscar zona (ej. Salamanca, Vitarte)..." style="max-width:280px;" />
+        </div>
+
+        <div class="schedule-grid" id="schedule-grid"></div>
+
+        <div class="info-tile" style="margin-top:18px; background:var(--green-50);">
+          <strong>🔔 Notificaciones activas del distrito</strong>
+          <ul id="notifications-list" style="margin-top:8px; padding-left:18px; font-size:0.88rem; color:var(--slate-700);"></ul>
+        </div>
+      </section>
+
+      <!-- MÓDULO 4: CONTENEDORES INTELIGENTES (IoT) -->
+      <section id="tab-bins" class="card hidden">
+        <h2>Contenedores inteligentes (Sensores IoT)</h2>
+        <p class="card-sub">Monitoreo del nivel de llenado para programar el vaciado antes de que se desborden.</p>
+        <div class="bins-grid" id="bins-grid"></div>
+      </section>
+
+      <!-- MÓDULO 5: EDUCACIÓN AMBIENTAL Y CHATBOT -->
+      <section id="tab-edu" class="two-col hidden">
+        <div class="card">
+          <h2>Guía de separación y reciclaje</h2>
+          <p class="card-sub">Clasifica correctamente tus residuos en casa o en tu comercio (+15 pts al marcar práctica).</p>
+          <div class="edu-grid" id="edu-grid"></div>
+        </div>
+
+        <div class="card">
+          <h2>Chatbot inteligente ECOATE</h2>
+          <p class="card-sub">Pregunta sobre horarios, reportes, puntos ecológicos o separación de residuos.</p>
+
+          <div class="chat-box" id="chat-box"></div>
+
+          <div class="quick-chips">
+            <button type="button" class="chip-btn" onclick="sendQuickChat('¿Cuándo pasa el camión en mi zona?')">Horarios por zona</button>
+            <button type="button" class="chip-btn" onclick="sendQuickChat('¿Cómo separo plástico y orgánicos?')">Separar residuos</button>
+            <button type="button" class="chip-btn" onclick="sendQuickChat('¿Cómo gano puntos ecológicos?')">Puntos ecológicos</button>
+          </div>
+
+          <form onsubmit="handleChatSubmit(event)" style="display:flex; gap:8px;">
+            <input type="text" id="chat-input" placeholder="Escribe tu consulta aquí..." required />
+            <button type="submit" class="btn btn-primary btn-sm">Enviar</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- MÓDULO 6: ADMINISTRACIÓN Y PUNTOS ECOLÓGICOS -->
+      <section id="tab-admin" class="two-col hidden">
+        <div class="card">
+          <h2>Plataforma de administración de reportes</h2>
+          <p class="card-sub">Organiza la atención de limpieza y actualiza el estado de cada reporte.</p>
+          <div id="admin-reports-list" class="report-list"></div>
+        </div>
+
+        <div class="card">
+          <h2>Sistema de puntos ecológicos</h2>
+          <p class="card-sub">Premia la participación ciudadana en limpieza y reciclaje en Ate.</p>
+
+          <div class="info-tile" style="background:linear-gradient(135deg, var(--green-800), var(--green-600)); color:var(--white); margin-bottom:14px;">
+            <div style="font-size:0.85rem; opacity:0.9;">Puntaje acumulado actual</div>
+            <div style="font-size:2.1rem; font-weight:800; margin:4px 0;"><span id="eco-points-big">0</span> puntos</div>
+            <div style="font-size:0.86rem;" id="eco-level-text">Nivel: Guardián Verde de Ate</div>
+          </div>
+
+          <div class="report-list">
+            <div class="info-tile">
+              <strong>🎁 Canje ecológico local (simulado)</strong>
+              <p style="font-size:0.86rem; color:var(--slate-500); margin:4px 0 10px;">
+                Canjea 50 puntos por una bolsa reutilizable de reciclaje o reconocimiento vecinal.
+              </p>
+              <button type="button" class="btn btn-warn btn-sm" onclick="redeemReward()">Canjear 50 puntos</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const STORAGE_KEY = "ecoate_state_v1";
+
+    const defaultState = {
+      user: null,
+      points: 0,
+      reports: [
+        {
+          id: "REP-101",
+          sector: "Vitarte",
+          location: "Av. Nicolás Ayllón / Paradero Puruchuco",
+          type: "Residuos mezclados / bolsa",
+          desc: "Acumulación de bolsas cerca del paradero en horas de la mañana.",
+          coords: "-12.0235, -76.8921",
+          x: 28,
+          y: 66,
+          status: "Pendiente",
+          photo: "",
+          date: "Hoy, 08:15 a. m."
+        },
+        {
+          id: "REP-102",
+          sector: "Salamanca",
+          location: "Parque Los Sauces, Salamanca",
+          type: "Plástico y envases",
+          desc: "Botellas y envases plásticos tras actividad de fin de semana.",
+          coords: "-12.0621, -76.9934",
+          x: 24,
+          y: 34,
+          status: "En proceso",
+          photo: "",
+          date: "Hoy, 09:40 a. m."
+        },
+        {
+          id: "REP-103",
+          sector: "Santa Clara",
+          location: "Mercado Santa Clara — ingreso lateral",
+          type: "Residuos orgánicos de mercado",
+          desc: "Restos de frutas y verduras ya recogidos por cuadrilla municipal.",
+          coords: "-12.0154, -76.8492",
+          x: 74,
+          y: 30,
+          status: "Solucionado",
+          photo: "",
+          date: "Ayer, 05:20 p. m."
+        },
+        {
+          id: "REP-104",
+          sector: "Huaycán",
+          location: "Zona B — Losa deportiva Huaycán",
+          type: "Papel, cartón o vidrio",
+          desc: "Cajas de cartón y envases acumulados junto al muro.",
+          coords: "-12.0112, -76.8185",
+          x: 76,
+          y: 74,
+          status: "Pendiente",
+          photo: "",
+          date: "Hoy, 10:05 a. m."
+        }
+      ],
+      schedules: [
+        { zone: "Vitarte", days: "Martes, Jueves y Sábado", time: "06:30 a. m. – 09:30 a. m.", route: "Av. Nicolás Ayllón, Av. Los Ángeles y calles internas" },
+        { zone: "Salamanca", days: "Lunes, Miércoles y Viernes", time: "07:00 a. m. – 10:00 a. m.", route: "Av. Circunvalación, Av. Los Quechuas y parques" },
+        { zone: "Santa Clara", days: "Martes, Jueves y Domingo", time: "06:00 a. m. – 09:00 a. m.", route: "Carretera Central, mercados y zonas residenciales" },
+        { zone: "Huaycán", days: "Lunes, Miércoles y Viernes", time: "06:30 a. m. – 10:30 a. m.", route: "Avenida 15 de Julio y zonas comunales" }
+      ],
+      bins: [
+        { id: "CNT-01", name: "Contenedor Parque Vitarte", fill: 88, waste: "Residuos generales" },
+        { id: "CNT-02", name: "Contenedor Reciclaje Salamanca", fill: 42, waste: "Plástico y cartón" },
+        { id: "CNT-03", name: "Contenedor Mercado Santa Clara", fill: 94, waste: "Orgánicos" },
+        { id: "CNT-04", name: "Contenedor Plaza Huaycán", fill: 61, waste: "Mixto" }
+      ],
+      notifications: [
+        "🚛 Camión recolector programado hoy en su sector de Ate.",
+        "♻️ Campaña de reciclaje de plásticos y cartón activa esta semana.",
+        "🔔 Los reportes con foto y GPS se envían automáticamente al equipo de limpieza."
+      ],
+      chatHistory: [
+        {
+          sender: "bot",
+          text: "¡Hola! Soy el asistente de ECOATE. Puedo ayudarte con horarios de recolección en Ate, cómo reportar basura, separación de residuos o puntos ecológicos."
+        }
+      ]
+    };
+
+    let state = loadState();
+    let currentPhotoData = "";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        return { ...structuredClone(defaultState), ...JSON.parse(raw) };
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 2800);
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById("reg-name").value.trim();
+      const zone = document.getElementById("reg-zone").value;
+      const phone = document.getElementById("reg-phone").value.trim();
+      const notif = document.getElementById("reg-notif").checked;
+
+      if (!name) return;
+
+      state.user = { name, zone, phone, notif };
+      if (state.points === 0) state.points = 10;
+      saveState();
+      renderApp();
+      showToast(`¡Bienvenido(a) a ECOATE, ${name}! +10 pts de bienvenida`);
+    }
+
+    function logoutUser() {
+      state.user = null;
+      saveState();
+      renderApp();
+    }
+
+    function goHome() {
+      if (state.user) switchTab("report");
+    }
+
+    function renderApp() {
+      const authScreen = document.getElementById("auth-screen");
+      const appScreen = document.getElementById("app-screen");
+      const logoutBtn = document.getElementById("logout-btn");
+
+      if (!state.user) {
+        authScreen.classList.remove("hidden");
+        appScreen.classList.add("hidden");
+        logoutBtn.classList.add("hidden");
+        document.getElementById("header-zone").textContent = "📍 Ate, Lima";
+        document.getElementById("header-points").textContent = state.points;
+        return;
+      }
+
+      authScreen.classList.add("hidden");
+      appScreen.classList.remove("hidden");
+      logoutBtn.classList.remove("hidden");
+
+      document.getElementById("header-zone").textContent = `📍 ${state.user.zone}`;
+      document.getElementById("header-points").textContent = state.points;
+      document.getElementById("eco-points-big").textContent = state.points;
+
+      const level =
+        state.points >= 100
+          ? "Nivel: Embajador Ambiental de Ate"
+          : state.points >= 40
+            ? "Nivel: Vecino Eco-Activo"
+            : "Nivel: Guardián Verde de Ate";
+      document.getElementById("eco-level-text").textContent = level;
+
+      document.getElementById("welcome-title").textContent = `¡Hola, ${state.user.name}!`;
+      document.getElementById("welcome-sub").textContent =
+        `Zona: ${state.user.zone} • Notificaciones: ${state.user.notif ? "Activadas" : "Desactivadas"}`;
+
+      document.getElementById("report-sector").value = state.user.zone;
+
+      renderReports();
+      renderMap();
+      renderSchedule();
+      renderBins();
+      renderEducation();
+      renderChat();
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".nav-tab").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+
+      const tabs = ["report", "map", "schedule", "bins", "edu", "admin"];
+      tabs.forEach((t) => {
+        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tabName);
+      });
+    }
+
+    function handlePhotoChange(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        currentPhotoData = reader.result;
+        const img = document.getElementById("photo-preview");
+        img.src = currentPhotoData;
+        img.classList.remove("hidden");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function useSamplePhoto() {
+      const svg = encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="480" height="260" viewBox="0 0 480 260">
+          <rect width="480" height="260" fill="#e2e8f0"/>
+          <rect y="185" width="480" height="75" fill="#94a3b8"/>
+          <circle cx="140" cy="172" r="24" fill="#475569"/>
+          <circle cx="185" cy="176" r="20" fill="#64748b"/>
+          <rect x="235" y="148" width="48" height="36" rx="6" fill="#0284c7"/>
+          <text x="24" y="38" font-family="sans-serif" font-size="18" font-weight="bold" fill="#0f172a">Evidencia fotográfica — Punto de acopio en Ate</text>
+        </svg>
+      `);
+      currentPhotoData = `data:image/svg+xml;charset=utf-8,${svg}`;
+      const img = document.getElementById("photo-preview");
+      img.src = currentPhotoData;
+      img.classList.remove("hidden");
+      showToast("Foto de ejemplo cargada");
+    }
+
+    function detectGPS() {
+      const statusEl = document.getElementById("gps-status");
+      const locInput = document.getElementById("report-location");
+      const sector = document.getElementById("report-sector").value;
+
+      if (!navigator.geolocation) {
+        locInput.value = `Zona ${sector}, Ate — Coordenadas de referencia`;
+        statusEl.textContent = "GPS no disponible en este navegador; se asignó ubicación referencial en Ate.";
+        return;
+      }
+
+      statusEl.textContent = "Obteniendo ubicación GPS...";
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude.toFixed(4);
+          const lng = pos.coords.longitude.toFixed(4);
+          statusEl.textContent = `GPS activo: ${lat}, ${lng}`;
+          if (!locInput.value.trim()) {
+            locInput.value = `Ubicación GPS (${lat}, ${lng}) — ${sector}, Ate`;
+          }
+          showToast("Ubicación GPS detectada");
+        },
+        () => {
+          statusEl.textContent = `Permiso GPS denegado o en escritorio. Ubicación asignada en ${sector}, Ate.`;
+          if (!locInput.value.trim()) {
+            locInput.value = `Av. Principal / Sector ${sector}, Ate`;
+          }
+        }
+      );
+    }
+
+    function submitReport(e) {
+      e.preventDefault();
+      const sector = document.getElementById("report-sector").value;
+      const location = document.getElementById("report-location").value.trim();
+      const type = document.getElementById("report-type").value;
+      const desc = document.getElementById("report-desc").value.trim() || "Reporte ciudadano registrado desde ECOATE.";
+
+      if (!location) return;
+
+      const newReport = {
+        id: `REP-${Math.floor(105 + Math.random() * 890)}`,
+        sector,
+        location,
+        type,
+        desc,
+        coords: "-12.0280, -76.9120",
+        x: Math.floor(18 + Math.random() * 64),
+        y: Math.floor(20 + Math.random() * 60),
+        status: "Pendiente",
+        photo: currentPhotoData,
+        date: "Justo ahora"
+      };
+
+      state.reports.unshift(newReport);
+      state.points += 25;
+      state.notifications.unshift(`🆕 Reporte ${newReport.id} enviado en ${sector} (${location}).`);
+      saveState();
+
+      document.getElementById("report-form").reset();
+      document.getElementById("report-sector").value = sector;
+      document.getElementById("photo-preview").classList.add("hidden");
+      currentPhotoData = "";
+
+      renderApp();
+      showToast("¡Reporte enviado a administración! +25 puntos ecológicos");
+    }
+
+    function statusClass(status) {
+      if (status === "Solucionado") return "st-solucionado";
+      if (status === "En proceso") return "st-proceso";
+      return "st-pendiente";
+    }
+
+    function renderReports() {
+      const myList = document.getElementById("my-reports-list");
+      const adminList = document.getElementById("admin-reports-list");
+
+      myList.innerHTML = state.reports
+        .map(
+          (r) => `
+          <div class="report-item">
+            <div class="report-top">
+              <strong>${r.id} • ${r.sector}</strong>
+              <span class="status-badge ${statusClass(r.status)}">${r.status}</span>
+            </div>
+            <div style="font-size:0.9rem; font-weight:600;">📍 ${r.location}</div>
+            <div style="font-size:0.84rem; color:var(--slate-500);">Tipo: ${r.type} • ${r.date}</div>
+            <p style="font-size:0.86rem;">${r.desc}</p>
+            ${r.photo ? `<img src="${r.photo}" class="report-thumb" alt="Foto del reporte ${r.id}" />` : ""}
+          </div>
+        `
+        )
+        .join("");
+
+      adminList.innerHTML = state.reports
+        .map(
+          (r) => `
+          <div class="report-item">
+            <div class="report-top">
+              <strong>${r.id} — ${r.location}</strong>
+              <span class="status-badge ${statusClass(r.status)}">${r.status}</span>
+            </div>
+            <div style="font-size:0.84rem; color:var(--slate-500);">Sector: ${r.sector} | Residuo: ${r.type}</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="updateReportStatus('${r.id}', 'Pendiente')">Pendiente</button>
+              <button type="button" class="btn btn-warn btn-sm" onclick="updateReportStatus('${r.id}', 'En proceso')">En proceso</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="updateReportStatus('${r.id}', 'Solucionado')">Solucionado</button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function updateReportStatus(id, newStatus) {
+      const target = state.reports.find((r) => r.id === id);
+      if (!target) return;
+      target.status = newStatus;
+      state.notifications.unshift(`🛠️ Reporte ${id} actualizado a estado: ${newStatus}.`);
+      saveState();
+      renderReports();
+      renderMap();
+      showToast(`Estado de ${id} cambiado a "${newStatus}"`);
+    }
+
+    function renderMap() {
+      const canvas = document.getElementById("map-canvas");
+      const filter = document.getElementById("map-filter").value;
+
+      canvas.querySelectorAll(".map-pin").forEach((el) => el.remove());
+
+      const filtered = state.reports.filter((r) => filter === "Todos" || r.status === filter);
+
+      filtered.forEach((r) => {
+        const pin = document.createElement("button");
+        pin.type = "button";
+        pin.className = "map-pin";
+        pin.style.left = `${r.x}%`;
+        pin.style.top = `${r.y}%`;
+
+        const dotClass =
+          r.status === "Solucionado"
+            ? "pin-solucionado"
+            : r.status === "En proceso"
+              ? "pin-proceso"
+              : "pin-pendiente";
+
+        pin.innerHTML = `
+          <span class="pin-dot ${dotClass}"></span>
+          <span class="pin-tag">${r.sector}</span>
+        `;
+        pin.onclick = () => selectMapPoint(r);
+        canvas.appendChild(pin);
+      });
+    }
+
+    function selectMapPoint(r) {
+      document.getElementById("map-detail-card").innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong>${r.id} — ${r.location}</strong>
+          <span class="status-badge ${statusClass(r.status)}">${r.status}</span>
+        </div>
+        <p style="font-size:0.88rem; margin-top:6px;">${r.desc}</p>
+        <div style="font-size:0.82rem; color:var(--slate-500); margin-top:4px;">
+          Sector: <strong>${r.sector}</strong> • Tipo: <strong>${r.type}</strong> • GPS: ${r.coords}
+        </div>
+      `;
+    }
+
+    function renderSchedule() {
+      const query = document.getElementById("schedule-search").value.trim().toLowerCase();
+      const grid = document.getElementById("schedule-grid");
+
+      const items = state.schedules.filter(
+        (s) => !query || s.zone.toLowerCase().includes(query) || s.route.toLowerCase().includes(query)
+      );
+
+      grid.innerHTML = items
+        .map(
+          (s) => `
+          <div class="info-tile">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="color:var(--green-900);">🚛 ${s.zone}</strong>
+              <span class="pill pill-zone" style="font-size:0.75rem;">${s.time}</span>
+            </div>
+            <p style="font-size:0.88rem; font-weight:600; margin-top:8px;">Días: ${s.days}</p>
+            <p style="font-size:0.84rem; color:var(--slate-500); margin-top:4px;">Ruta: ${s.route}</p>
+          </div>
+        `
+        )
+        .join("");
+
+      document.getElementById("notifications-list").innerHTML = state.notifications
+        .slice(0, 5)
+        .map((n) => `<li style="margin-bottom:4px;">${n}</li>`)
+        .join("");
+    }
+
+    function renderBins() {
+      const grid = document.getElementById("bins-grid");
+      grid.innerHTML = state.bins
+        .map((b) => {
+          const isHigh = b.fill >= 80;
+          const color = isHigh ? "var(--accent-red)" : b.fill >= 55 ? "var(--accent-amber)" : "var(--green-600)";
+          return `
+            <div class="info-tile">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <strong>${b.name}</strong>
+                <span class="status-badge ${isHigh ? "st-pendiente" : "st-solucionado"}">${isHigh ? "Alerta llenado" : "Normal"}</span>
+              </div>
+              <div style="font-size:0.83rem; color:var(--slate-500); margin-top:4px;">${b.id} • ${b.waste}</div>
+              <div class="meter-track">
+                <div class="meter-fill" style="width:${b.fill}%; background:${color};"></div>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong style="font-size:0.9rem;">Nivel: ${b.fill}%</strong>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="emptyBin('${b.id}')">Solicitar vaciado</button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function emptyBin(id) {
+      const bin = state.bins.find((b) => b.id === id);
+      if (!bin) return;
+      bin.fill = 15;
+      state.notifications.unshift(`🗑️ Vaciado programado para ${bin.name} (${bin.id}).`);
+      saveState();
+      renderBins();
+      renderSchedule();
+      showToast(`Vaciado registrado para ${bin.name}`);
+    }
+
+    function renderEducation() {
+      const guides = [
+        { title: "🟢 Orgánicos", desc: "Cáscaras de frutas, verduras y restos de comida sin aceites en exceso.", badge: "Compostaje" },
+        { title: "🔵 Plástico y envases", desc: "Botellas PET limpias y escurridas, envases y bolsas secas.", badge: "Reciclaje" },
+        { title: "🟡 Papel y cartón", desc: "Cuadernos sin espiral, cajas plegadas, hojas y periódicos secos.", badge: "Reciclaje" },
+        { title: "⚪ Vidrio y generales", desc: "Frascos intactos con cuidado y residuos no aprovechables bien cerrados.", badge: "Separación" }
+      ];
+
+      document.getElementById("edu-grid").innerHTML = guides
+        .map(
+          (g) => `
+          <div class="info-tile">
+            <span class="pill pill-zone" style="font-size:0.74rem; margin-bottom:6px;">${g.badge}</span>
+            <strong>${g.title}</strong>
+            <p style="font-size:0.85rem; color:var(--slate-500); margin-top:4px;">${g.desc}</p>
+            <button type="button" class="btn btn-secondary btn-sm" style="margin-top:10px;" onclick="completePractice('${g.title}')">
+              Marcar como aplicado (+15 pts)
+            </button>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function completePractice(topic) {
+      state.points += 15;
+      saveState();
+      renderApp();
+      showToast(`¡Buen trabajo con ${topic}! +15 puntos ecológicos`);
+    }
+
+    function renderChat() {
+      const box = document.getElementById("chat-box");
+      box.innerHTML = state.chatHistory
+        .map(
+          (m) => `
+          <div class="msg ${m.sender === "user" ? "msg-user" : "msg-bot"}">${m.text}</div>
+        `
+        )
+        .join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function generateBotReply(text) {
+      const q = text.toLowerCase();
+      const userZone = state.user ? state.user.zone : "Vitarte";
+      const zoneInfo = state.schedules.find((s) => s.zone.toLowerCase() === userZone.toLowerCase()) || state.schedules[0];
+
+      if (q.includes("horario") || q.includes("camion") || q.includes("camión") || q.includes("pasa")) {
+        return `En ${zoneInfo.zone}, la recolección suele realizarse los días ${zoneInfo.days} en el horario de ${zoneInfo.time} (${zoneInfo.route}).`;
+      }
+      if (q.includes("separ") || q.includes("recicl") || q.includes("plastico") || q.includes("plástico") || q.includes("orgán")) {
+        return "Separa los residuos secos y limpios (plástico, papel, cartón) de los orgánicos. Evita mezclar bolsas rotas en la vía pública.";
+      }
+      if (q.includes("punto") || q.includes("premio") || q.includes("canje")) {
+        return `Ganas puntos al enviar reportes válidos (+25 pts) y aplicar prácticas ambientales (+15 pts). Actualmente tienes ${state.points} puntos.`;
+      }
+      if (q.includes("report")) {
+        return "Ingresa a 'Reportar basura', adjunta una foto, activa tu GPS o escribe la dirección exacta en Ate y envía el reporte para seguimiento administrativo.";
+      }
+      return "Puedo orientarte sobre horarios de recolección en Ate, separación de residuos, contenedores inteligentes o cómo sumar puntos ecológicos.";
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById("chat-input");
+      const text = input.value.trim();
+      if (!text) return;
+
+      state.chatHistory.push({ sender: "user", text });
+      state.chatHistory.push({ sender: "bot", text: generateBotReply(text) });
+      input.value = "";
+      saveState();
+      renderChat();
+    }
+
+    function sendQuickChat(text) {
+      state.chatHistory.push({ sender: "user", text });
+      state.chatHistory.push({ sender: "bot", text: generateBotReply(text) });
+      saveState();
+      renderChat();
+    }
+
+    function redeemReward() {
+      if (state.points < 50) {
+        showToast("Necesitas al menos 50 puntos ecológicos para canjear.");
+        return;
+      }
+      state.points -= 50;
+      state.notifications.unshift("🎁 Canje ecológico realizado (-50 pts). ¡Gracias por cuidar Ate!");
+      saveState();
+      renderApp();
+      showToast("¡Recompensa canjeada! Se descontaron 50 puntos");
+    }
+
+    renderApp();
+  </script>
+</body>
+</html>
