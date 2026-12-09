@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aventura Matemática: ¡Descubre la X!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #FF9A8B 0%, #FF6A88 55%, #FF99AC 100%);
+      --card-bg: #FFFFFF;
+      --primary: #4ECDC4;
+      --primary-dark: #36B5AC;
+      --secondary: #FFE66D;
+      --accent: #FF6B6B;
+      --purple: #845EC2;
+      --text-dark: #2B2D42;
+      --success: #06D6A0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      color: var(--text-dark);
+    }
+
+    .app-container {
+      background: var(--card-bg);
+      width: 100%;
+      max-width: 550px;
+      border-radius: 30px;
+      padding: 35px 30px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+      border: 6px solid var(--secondary);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--purple);
+      color: white;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 15px;
+      letter-spacing: 0.5px;
+    }
+
+    h1 {
+      font-size: 2.1rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 0px #FFE66D;
+    }
+
+    p {
+      font-size: 1.15rem;
+      line-height: 1.5;
+      margin-bottom: 20px;
+      color: #555;
+    }
+
+    .emoji-banner {
+      font-size: 3.5rem;
+      margin: 10px 0 20px;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    input[type="text"], input[type="number"] {
+      width: 80%;
+      padding: 15px 20px;
+      font-size: 1.3rem;
+      border: 4px solid var(--primary);
+      border-radius: 20px;
+      text-align: center;
+      outline: none;
+      margin-bottom: 20px;
+      color: var(--text-dark);
+      font-weight: 600;
+      transition: border-color 0.3s;
+    }
+
+    input:focus {
+      border-color: var(--purple);
+    }
+
+    .btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 15px 35px;
+      font-size: 1.3rem;
+      font-weight: 700;
+      border-radius: 25px;
+      cursor: pointer;
+      box-shadow: 0 6px 0 var(--primary-dark);
+      transition: all 0.15s ease;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      background: #57dcd3;
+    }
+
+    .btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 var(--primary-dark);
+    }
+
+    .btn-next {
+      background: var(--purple);
+      box-shadow: 0 6px 0 #63429b;
+    }
+
+    .btn-next:hover {
+      background: #936ed1;
+    }
+
+    /* Pantalla de Juego */
+    .hidden {
+      display: none !important;
+    }
+
+    .header-game {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .player-tag {
+      background: #FFF3B0;
+      padding: 6px 14px;
+      border-radius: 15px;
+      color: #D97706;
+    }
+
+    .score-tag {
+      background: #D1FAE5;
+      padding: 6px 14px;
+      border-radius: 15px;
+      color: #059669;
+    }
+
+    .progress-bar-container {
+      width: 100%;
+      height: 16px;
+      background: #EDF2F7;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 25px;
+      border: 2px solid #E2E8F0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #4ECDC4, #06D6A0);
+      width: 20%;
+      transition: width 0.4s ease;
+    }
+
+    .difficulty-pill {
+      display: inline-block;
+      padding: 5px 15px;
+      border-radius: 15px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .story-box {
+      background: #F8FAFC;
+      border-left: 6px solid var(--purple);
+      padding: 15px;
+      border-radius: 15px;
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .equation-box {
+      background: var(--secondary);
+      padding: 20px;
+      border-radius: 20px;
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 25px;
+      letter-spacing: 2px;
+      box-shadow: inset 0 -4px 0 rgba(0,0,0,0.1);
+    }
+
+    .equation-box span.unknown {
+      color: var(--accent);
+      background: white;
+      padding: 2px 12px;
+      border-radius: 12px;
+      border: 3px dashed var(--accent);
+    }
+
+    .feedback {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 15px 0;
+      padding: 12px;
+      border-radius: 15px;
+      min-height: 50px;
+    }
+
+    .feedback.correct {
+      background: #D1FAE5;
+      color: #065F46;
+    }
+
+    .feedback.wrong {
+      background: #FEE2E2;
+      color: #991B1B;
+    }
+
+    .stars-container {
+      font-size: 3rem;
+      margin: 15px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- PANTALLA 1: BIENVENIDA -->
+    <div id="welcome-screen">
+      <div class="badge">3.º Grado de Primaria</div>
+      <div class="emoji-banner">🚀🧮🌟</div>
+      <h1>¡Misión: Descubre la X!</h1>
+      <p>¡Hola, explorador(a) matemático(a)! Ayúdanos a resolver 5 acertijos secretos encontrando el valor escondido de <strong>X</strong>.</p>
+      <input type="text" id="player-name" placeholder="Escribe tu nombre aquí..." maxlength="20" autocomplete="off">
+      <br>
+      <button class="btn" onclick="startGame()">¡Empezar Aventura!</button>
+      <p id="name-error" style="color: var(--accent); font-size: 0.95rem; margin-top: 10px; display: none;">
+        ¡Por favor escribe tu nombre para comenzar! 😊
+      </p>
+    </div>
+
+    <!-- PANTALLA 2: JUEGO DE ECUACIONES -->
+    <div id="game-screen" class="hidden">
+      <div class="header-game">
+        <span class="player-tag">🧑‍🚀 <span id="display-name">Jugador</span></span>
+        <span class="score-tag">⭐ Puntos: <span id="score">0</span> / 5</span>
+      </div>
+
+      <div class="progress-bar-container">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <div id="difficulty-badge" class="difficulty-pill">Nivel 1: Muy Fácil</div>
+
+      <div class="story-box" id="story-text">
+        Enunciado del problema aquí...
+      </div>
+
+      <div class="equation-box" id="equation-text">
+        <span class="unknown">x</span> + 3 = 7
+      </div>
+
+      <div id="input-area">
+        <label for="answer-input" style="display:block; font-weight:600; margin-bottom:8px; font-size:1.15rem;">
+          ¿Cuánto vale <strong style="color: var(--accent);">x</strong>?
+        </label>
+        <input type="number" id="answer-input" placeholder="?" onkeydown="if(event.key==='Enter') checkAnswer()">
+        <br>
+        <button class="btn" id="check-btn" onclick="checkAnswer()">Comprobar Respuesta</button>
+      </div>
+
+      <div id="feedback-box" class="feedback hidden"></div>
+
+      <button class="btn btn-next hidden" id="next-btn" onclick="nextQuestion()">Siguiente Reto ➡️</button>
+    </div>
+
+    <!-- PANTALLA 3: RESULTADOS FINALES -->
+    <div id="result-screen" class="hidden">
+      <div class="badge">¡Misión Completada!</div>
+      <div class="emoji-banner">🏆🎉🥳</div>
+      <h1 id="final-title">¡Excelente trabajo!</h1>
+      <div class="stars-container" id="final-stars">⭐⭐⭐⭐⭐</div>
+      <p id="final-message">Has completado todos los desafíos.</p>
+      <button class="btn" onclick="restartGame()">🔄 Jugar de Nuevo</button>
+    </div>
+  </div>
+
+  <script>
+    // Banco de 5 ejercicios ordenados de menor a mayor dificultad para 3er grado
+    const exercises = [
+      {
+        level: "Nivel 1: Calentamiento 🟢",
+        color: "#D1FAE5",
+        textColor: "#065F46",
+        story: "🍎 Tenías algunas manzanas en tu lonchera. Tu mamá te regaló 4 más y ahora tienes 9 manzanas en total.",
+        equationHTML: '<span class="unknown">x</span> + 4 = 9',
+        answer: 5,
+        hint: "Pista: Piensa qué número sumado con 4 da 9 (9 - 4)."
+      },
+      {
+        level: "Nivel 2: Explorador 🟡",
+        color: "#FEF3C7",
+        textColor: "#92400E",
+        story: "🎈 Inflaste varios globos para tu fiesta, pero se reventaron 5 y te quedaron 8 globos.",
+        equationHTML: '<span class="unknown">x</span> - 5 = 8',
+        answer: 13,
+        hint: "Pista: Si quedaron 8 y se reventaron 5, suma 8 + 5 para saber cuántos había al inicio."
+      },
+      {
+        level: "Nivel 3: Aventurero 🟠",
+        color: "#FFEDD5",
+        textColor: "#9A3412",
+        story: "🦖 Compraste 3 cajas iguales de dinosaurios de juguete. En total tienes 15 dinosaurios.",
+        equationHTML: '3 · <span class="unknown">x</span> = 15',
+        answer: 5,
+        hint: "Pista: 3 veces X es igual a 15. Busca en la tabla del 3 qué número multiplicado por 3 da 15."
+      },
+      {
+        level: "Nivel 4: Súper Calculador 🔵",
+        color: "#DBEAFE",
+        textColor: "#1E40AF",
+        story: "⭐ El doble de las estrellas que ganaste hoy, más 2 estrellas extra, suman 12 estrellas en total.",
+        equationHTML: '2<span class="unknown">x</span> + 2 = 12',
+        answer: 5,
+        hint: "Pista: Primero quita las 2 estrellas extra (12 - 2 = 10). Luego busca la mitad de 10."
+      },
+      {
+        level: "Nivel 5: Maestro Matemático 🔴",
+        color: "#FCE7F3",
+        textColor: "#9D174D",
+        story: "🚀 ¡Gran reto final! El triple de los puntos de tu nave, menos 4 puntos de escudo, es igual a 17 puntos.",
+        equationHTML: '3<span class="unknown">x</span> - 4 = 17',
+        answer: 7,
+        hint: "Pista: Suma los 4 puntos que se restaron (17 + 4 = 21). Luego divide 21 entre 3."
+      }
+    ];
+
+    let playerName = "";
+    let currentIndex = 0;
+    let score = 0;
+    let attempts = 0;
+
+    function startGame() {
+      const nameInput = document.getElementById("player-name").value.trim();
+      const errorMsg = document.getElementById("name-error");
+
+      if (nameInput === "") {
+        errorMsg.style.display = "block";
+        return;
+      }
+
+      errorMsg.style.display = "none";
+      playerName = nameInput;
+      document.getElementById("display-name").textContent = playerName;
+
+      document.getElementById("welcome-screen").classList.add("hidden");
+      document.getElementById("game-screen").classList.remove("hidden");
+
+      currentIndex = 0;
+      score = 0;
+      document.getElementById("score").textContent = score;
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      const current = exercises[currentIndex];
+      attempts = 0;
+
+      // Actualizar barra de progreso
+      const progressPercent = ((currentIndex + 1) / exercises.length) * 100;
+      document.getElementById("progress-fill").style.width = progressPercent + "%";
+
+      // Actualizar nivel y colores
+      const badge = document.getElementById("difficulty-badge");
+      badge.textContent = `${current.level} (${currentIndex + 1} de 5)`;
+      badge.style.backgroundColor = current.color;
+      badge.style.color = current.textColor;
+
+      // Actualizar enunciado y ecuación
+      document.getElementById("story-text").textContent = current.story;
+      document.getElementById("equation-text").innerHTML = current.equationHTML;
+
+      // Limpiar controles
+      const input = document.getElementById("answer-input");
+      input.value = "";
+      input.disabled = false;
+      input.focus();
+
+      document.getElementById("check-btn").classList.remove("hidden");
+      document.getElementById("next-btn").classList.add("hidden");
+
+      const feedback = document.getElementById("feedback-box");
+      feedback.classList.add("hidden");
+      feedback.className = "feedback hidden";
+    }
+
+    function checkAnswer() {
+      const input = document.getElementById("answer-input");
+      const userAnswer = parseInt(input.value, 10);
+      const feedback = document.getElementById("feedback-box");
+      const current = exercises[currentIndex];
+
+      if (isNaN(userAnswer)) {
+        feedback.textContent = "¡Escribe un número antes de comprobar! 🔢";
+        feedback.className = "feedback wrong";
+        return;
+      }
+
+      if (userAnswer === current.answer) {
+        // Respuesta correcta
+        if (attempts === 0) {
+          score++;
+          document.getElementById("score").textContent = score;
+        }
+        feedback.innerHTML = `¡Fantástico, ${playerName}! 🎉 <strong>x = ${current.answer}</strong> es correcto.`;
+        feedback.className = "feedback correct";
+        input.disabled = true;
+        document.getElementById("check-btn").classList.add("hidden");
+
+        const nextBtn = document.getElementById("next-btn");
+        nextBtn.textContent = currentIndex === exercises.length - 1 ? "Ver mis Resultados 🏆" : "Siguiente Reto ➡️";
+        nextBtn.classList.remove("hidden");
+      } else {
+        // Respuesta incorrecta: da una pista amigable
+        attempts++;
+        feedback.innerHTML = `¡Casi lo logras, ${playerName}! 💪 Inténtalo otra vez.<br><small>${current.hint}</small>`;
+        feedback.className = "feedback wrong";
+        input.value = "";
+        input.focus();
+      }
+    }
+
+    function nextQuestion() {
+      currentIndex++;
+      if (currentIndex < exercises.length) {
+        loadQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      document.getElementById("game-screen").classList.add("hidden");
+      document.getElementById("result-screen").classList.remove("hidden");
+
+      document.getElementById("final-title").textContent = `¡Felicidades, ${playerName}!`;
+
+      let stars = "";
+      for (let i = 0; i < 5; i++) {
+        stars += i < score ? "⭐" : "☆";
+      }
+      document.getElementById("final-stars").textContent = stars;
+
+      let msg = "";
+      if (score === 5) {
+        msg = "¡Puntaje perfecto! Resolviste las 5 ecuaciones al primer intento. ¡Eres un genio de las matemáticas!";
+      } else if (score >= 3) {
+        msg = `¡Gran trabajo! Conseguiste ${score} de 5 estrellas al primer intento y completaste todos los desafíos.`;
+      } else {
+        msg = `¡Completaste toda la misión! Sigue practicando y pronto conseguirás las 5 estrellas.`;
+      }
+      document.getElementById("final-message").textContent = msg;
+    }
+
+    function restartGame() {
+      document.getElementById("result-screen").classList.add("hidden");
+      document.getElementById("welcome-screen").classList.remove("hidden");
+      document.getElementById("player-name").value = playerName;
+    }
+  </script>
+</body>
+</html>
